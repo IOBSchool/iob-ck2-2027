@@ -804,6 +804,7 @@
     <p class="c">あなたが伝えてみたい人や場所をうかがいながら、<br>コースの中身や、2027年2月からの進め方をお話しします。<br>ライブ授業の進め方や、<br>認定後にできることも、質問していただけます。</p>
     <p class="c">最後に、受講をご希望の方へ、<br>お申し込み方法をご案内します。<br><span class="hl">説明会の場で決める必要はありません。</span><br>話を聞いてから、ご自身でお決めいただけます。</p>
     <p class="c">参加費は無料です。<br>日にちを選んでお申し込みいただくと、<br>Zoomの案内がすぐにメールで届きます。</p>
+    <p class="small" style="text-align:center;margin:0 0 14px">地域講座講師コースは、原則としてオーガニック専門家の認定資格をお持ちの方が対象ですが、これまでのご経験やオーガニックを伝えていきたいという思いをうかがった上で、認定資格をお持ちでない方にも受講いただける場合があります。まずは説明会にお越しください。</p>
     <div class="applybox">
       <form id="applyForm" novalidate>
         <div class="field"><label for="f-name">お名前</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
@@ -814,6 +815,13 @@
             <option>1月9日（土）日本時間20:00〜21:00</option>
             <option>この日は難しい（別の日を相談したい）</option>
           </select></div>
+        <div class="field"><label for="f-cert">オーガニック専門家の認定資格について</label>
+          <select id="f-cert" name="cert" required>
+            <option value="">該当する項目をお選びください</option>
+            <option>認定資格を持っている</option>
+            <option>認定資格を持っていない（オーガニック専門家コースは受講した）</option>
+            <option>認定資格を持っていない（オーガニック専門家コースは受講していない）</option>
+          </select></div>
         <div class="field"><label for="f-who">最初に伝えてみたい人・場所・時期<span class="nw">（わかる範囲で）</span></label>
           <textarea id="f-who" name="who" rows="3" placeholder="例：お店のお客さまに、店内で、春ごろ"></textarea>
           <div class="hint"><span class="nw">「誰に・どこで・いつ頃」</span>を、少しだけ。<br>空欄でも大丈夫です。</div></div>
@@ -822,7 +830,7 @@
         <div class="err" id="err"></div>
         <p class="small" style="text-align:center;margin-top:10px">日にちが合わないときは、「この日は難しい」を選んでください。<br>別の日のご希望としてうかがい、<br>追加の日程が決まったら、事務局からご連絡します。</p>
       </form>
-      <div class="ok" id="done"><p class="ti">お申し込みありがとうございます。</p><p>説明会のご案内を、school@iob.bio からメールでお送りします。</p></div>
+      <div class="ok" id="done"><p class="ti">お申し込みありがとうございます。</p><p>説明会のご案内を、school@iob.bio からメールでお送りします。</p><p>説明会の開催日が近づきましたら、リマインドメールもお送りします。</p></div>
       <div class="ok" id="fallback"><p class="ti">ただいま準備中です。</p><p>お手数ですが、school@iob.bio まで「説明会希望」とメールでお知らせください。</p></div>
     </div>
     <p class="small" style="text-align:center;margin-top:14px">ご不明な点は school@iob.bio へ</p>
@@ -834,7 +842,7 @@
 
 <script>
 (function(){
-  /* 受付GAS（説明会申込の記録・hi@iob.bioへの通知・school@からの自動返信）。未設定のあいだは送信せず、案内を出す */
+  /* 受付GAS（説明会申込の記録・なつこさんのGmailへの通知・school@からの自動返信とリマインド）。未設定のあいだは送信せず、案内を出す */
 
   var GAS_URL = "https://script.google.com/macros/s/AKfycbz-apxRS__lQZvrlGHYXSLHQDfjzt8gFufH1IodGcBXR0lgXlR_rc1PINsYYDuJFHlu-g/exec";
   function isReal(u){ return typeof u === "string" && u.indexOf("http") === 0; }
@@ -867,9 +875,9 @@
     e.preventDefault(); errBox.style.display = "none";
     var f = form.elements;
     if (f.website.value) return;
-    if (!f.name.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim()) || !f.date.value) { errBox.textContent = "お名前・メールアドレス・ご希望の日を入れてください。"; errBox.style.display = "block"; return; }
+    if (!f.name.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim()) || !f.date.value || !f.cert.value) { errBox.textContent = "お名前・メールアドレス・ご希望の日・認定資格についてのお答えを入力してください。"; errBox.style.display = "block"; return; }
     if (!isReal(GAS_URL)) { form.style.display = "none"; document.getElementById("fallback").style.display = "block"; return; }
-    var d = { action: "ck2_apply", name: f.name.value.trim(), email: f.email.value.trim(), date: f.date.value, who: f.who.value.trim(), src: SRC, entry: ENTRY_CTA || LAST_CTA };
+    var d = { action: "ck2_apply", name: f.name.value.trim(), email: f.email.value.trim(), date: f.date.value, cert: f.cert.value, who: f.who.value.trim(), src: SRC, entry: ENTRY_CTA || LAST_CTA };
     document.getElementById("sendBtn").disabled = true;
     fetch(GAS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=utf-8" }, body: new URLSearchParams({ payload: JSON.stringify(d) }) })
       .then(function(){ form.style.display = "none"; document.getElementById("done").style.display = "block"; })
