@@ -605,10 +605,10 @@
   var GAS_URL = "https://script.google.com/macros/s/AKfycbz-apxRS__lQZvrlGHYXSLHQDfjzt8gFufH1IodGcBXR0lgXlR_rc1PINsYYDuJFHlu-g/exec";
   /* 受講料のお支払いリンク（空のあいだは、カード・PayPalを選んでもお支払いページへ進めない＝公開しない） */
   var PAY_LINKS = {
-    "日本":       { STRIPE: { "一括": "", "3回分割": "" }, PAYPAL: { "一括": "", "3回分割": "" } },
-    "欧州（EU）": { STRIPE: { "一括": "", "3回分割": "" }, PAYPAL: { "一括": "", "3回分割": "" } }
+    "日本":       { STRIPE: { "一括": "https://buy.stripe.com/7sYdRa92Hfn69y992P1kA3h", "3回分割": "https://buy.stripe.com/14A6oI4Mr0sc11D0wj1kA3i" }, PAYPAL: { "一括": "https://www.paypal.com/ncp/payment/4MW55WQ24FJ3G", "3回分割": "https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-3F1383199G181181ANMZAQHQ" } },
+    "欧州（EU）": { STRIPE: { "一括": "https://buy.stripe.com/7sYdRa92Hfn69y992P1kA3h", "3回分割": "https://buy.stripe.com/14A6oI4Mr0sc11D0wj1kA3i" }, PAYPAL: { "一括": "https://www.paypal.com/ncp/payment/4MW55WQ24FJ3G", "3回分割": "https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-3F1383199G181181ANMZAQHQ" } }
   };
-  var AMT = { "日本": { full: "€1,250", split: "€417＋€417＋€416" }, "欧州（EU）": { full: "€1,250", split: "€417＋€417＋€416" } };
+  var AMT = { "日本": { full: "€1,250", split: "€417×3回" }, "欧州（EU）": { full: "€1,250", split: "€417×3回" } };
   function isReal(u){ return typeof u === "string" && u.indexOf("http") === 0; }
   var q = new URLSearchParams(location.search);
   var SRC = q.get("src") || "direct";
